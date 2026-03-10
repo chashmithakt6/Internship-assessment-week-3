@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<title>Smart Student Utility Web App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="particles-js"></div>
+    <div class="bubbles">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span>
+    </div>
+
+<!-- HOME PAGE -->
+
+<div id="homePage" class="home-page">
+<h1>
+    <i class="fa-solid fa-graduation-cap"></i><br>
+    All-in-One Student Academic Intelligence and Support Platform
+</h1>
+
+<button onclick="openApp()">Enter App</button>
+</div>
+
+<div id="mainApp" style="display:none;">
+
+
+
+<div class="navbar">
+    <h1 class="main-title">
+        <i class="fa-solid fa-graduation-cap"></i>
+        Student Support Platform
+    </h1>
+
+    <div class="nav-links">
+        <a href="#gradeSection">Grade</a>
+        <a href="#palSection">Palindrome</a>
+        <a href="#numSection">Analyzer</a>
+        <a href="#loginSection">Login</a>
+    </div> 
+
+    <!-- Dark Mode Toggle -->
+     <div class="nav-toggle">
+
+        <label class="switch nav-switch">
+            <input type="checkbox" onchange="toggleMode()">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+</div>
+    
+<div class="container">
+
+<!--  Grade Calculator -->
+<div class="grade-box" id="gradeSection">
+    <div class="grade-left">
+        <i class="fa-solid fa-user-graduate"></i>
+        <h3>Grade Calculator</h3>
+    </div>
+    <div class="grade-right">
+        <input type="text" id="name" placeholder="Student Name">
+        <div class="marks-grid">
+            <input type="number" id="m1" placeholder="Subject 1">
+            <input type="number" id="m2" placeholder="Subject 2">
+            <input type="number" id="m3" placeholder="Subject 3">
+            <input type="number" id="m4" placeholder="Subject 4">
+            <input type="number" id="m5" placeholder="Subject 5">
+        </div>
+        
+        <div class="grade-buttons">
+            <button onclick="calculateGrade()">Calculate</button>
+            <button onclick="resetGrade()">Reset</button>
+        </div>
+        
+        <p id="gradeResult"></p>
+    </div>
+</div>
+
+<!--Palindrome Checker -->
+<div class="pal-box" id="palSection">
+    <div class="pal-left">
+        <i class="fa-solid fa-repeat"></i>
+        <h3>Palindrome Checker</h3>
+    </div>
+    <div class="pal-right">
+        <input type="text" id="word" placeholder="Enter word" oninput="countChar()">
+        <p>Characters: <span id="charCount">0</span></p>
+        <div class="pal-buttons">
+            <button onclick="checkPalindrome()">Check</button>
+            <button onclick="resetPalindrome()">Reset</button>
+        </div>
+        <p id="palResult"></p>
+    </div>
+</div>
+
+<!--  Number Analyzer -->
+<div class="num-box" id="numSection">
+    <div class="num-left">
+        <i class="fa-solid fa-hashtag"></i>
+        <h3>Number Analyzer</h3>
+    </div>
+    <div class="num-right">
+        <input type="number" id="number" placeholder="Enter number">
+        <div class="num-buttons">
+            <button onclick="analyzeNumber()">Analyze</button>
+            <button onclick="resetNumber()">Reset</button>
+        </div>
+        <p id="numResult"></p>
+        <p id="loopResult"></p>
+    </div>
+</div>
+
+<!-- Login Validation -->
+<div class="auth-container" id="loginSection">
+    <div class="auth-box" id="authBox">
+        <i class="fa-solid fa-user-lock form-icon"></i>
+        <h2 id="formTitle">Login</h2>
+        <div class="input-box">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="loginUser" placeholder="Username">
+        </div>
+        <div class="input-box">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="loginPass" placeholder="Password">
+        </div>
+        <button onclick="login()">Login</button>
+        
+    </div>
+</div>
+
+
+</div>
+<footer>
+    
+    <div class="footer-grid">
+
+        <div>
+            <h4>About</h4>
+            <p>
+                A smart academic web app combining multiple student tools
+                into one powerful platform.
+            </p>
+        </div>
+        <div>
+            <h4>Quick Links</h4>
+            <p><a href="#gradeSection">Grade Calculator</a></p>
+            <p><a href="#palSection">Palindrome Checker</a></p>
+            <p><a href="#numSection">Number Analyzer</a></p>
+            <p><a href="#loginSection">Login System</a></p>
+        </div>
+
+        <div>
+            <h4>Contact</h4>
+            <p>Email: support@studentapp.com</p>
+            <p>Location: India</p>
+        </div>
+    </div>
+        
+        <div class="footer-bottom">
+        © 2026 Student Support Platform.
+    </div>
+   
+    
+</footer>
+</div>
+<script src="script.js" defer></script>
+
+</body>
+</html>
